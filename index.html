@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turinauta — Descubrimiento local y sellos digitales para Android</title>
+  <meta name="description" content="Explora lugares locales, sigue rutas temáticas y colecciona sellos digitales con cada visita. Descarga la APK oficial de Turinauta para Android." />
+  <meta name="theme-color" content="#FAF7F2" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Turinauta — Recorre lo local. Colecciona cada parada." />
+  <meta property="og:description" content="App Android de descubrimiento local con rutas temáticas y sellos digitales por visita. Piloto inicial en Popayán." />
+  <meta property="og:locale" content="es_CO" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <!-- Cabecera fija discreta -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Turinauta, inicio">
+        <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="50" fill="#135054" />
+          <path d="M 26 68 C 34 34, 56 68, 68 34" fill="none" stroke="#FAF7F2" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="26" cy="68" r="5.5" fill="#FAF7F2" />
+          <circle cx="70" cy="32" r="11" fill="#C48A2D" />
+        </svg>
+        <span class="brand-name">Turinauta</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#sellos">Sellos</a>
+        <a href="#descargar">Instalar</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm" href="#descargar" data-apk-link>
+        <span>Descargar APK</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Hero editorial asimétrico + Vista previa interactiva -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="field-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Android 7.0+</span>
+            <span class="eyebrow-sep" aria-hidden="true">/</span>
+            <span>Piloto inicial en Popayán</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Recorre lo local.<br />
+            <em>Colecciona</em> cada parada.
+          </h1>
+
+          <p class="hero-lead">
+            Turinauta es una guía de bolsillo para descubrir oficios, sabores y espacios culturales.
+            Explora sin registrarte y desbloquea sellos digitales al visitar cada lugar.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/Julianlo3/turinautaWEB/releases/latest" data-apk-link id="hero-download-btn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 20h14" />
+              </svg>
+              <span data-apk-cta-label>Descargar APK</span>
+            </a>
+
+            <a class="btn btn-ghost btn-lg" href="#como-funciona">
+              <span>Ver cómo funciona</span>
+            </a>
+          </div>
+
+          <div class="hero-meta" aria-live="polite">
+            <span class="meta-item" data-apk-meta>Distribución oficial vía GitHub Releases</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span class="meta-item">Sin anuncios ni suscripciones</span>
+          </div>
+        </div>
+
+        <!-- Mockup Android fiel e interactivo -->
+        <div class="hero-stage" id="vista-previa">
+          <svg class="stage-route-bg" viewBox="0 0 440 520" fill="none" aria-hidden="true">
+            <path d="M24 448 C 96 340, 178 412, 238 292 C 296 176, 358 190, 418 76" stroke="#DFD7C8" stroke-width="1.5" stroke-dasharray="5 7" stroke-linecap="round"/>
+            <path d="M52 486 C 148 398, 224 452, 286 336 C 344 228, 390 228, 434 128" stroke="#E7E1D5" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="24" cy="448" r="4" fill="#D6CEBF"/>
+            <circle cx="418" cy="76" r="6" fill="#C48A2D" fill-opacity="0.35"/>
+          </svg>
+
+          <svg class="passport-postmark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="54" stroke="#135054" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.45"/>
+            <circle cx="60" cy="60" r="44" stroke="#135054" stroke-width="1" opacity="0.3"/>
+            <path d="M36 72 C44 46, 66 72, 78 46" stroke="#135054" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+            <circle cx="79" cy="44" r="4" fill="#C48A2D" opacity="0.7"/>
+            <text x="60" y="29" text-anchor="middle" fill="#135054" font-family="JetBrains Mono, monospace" font-size="7.2" letter-spacing="1.6" opacity="0.62">PILOTO LOCAL</text>
+            <text x="60" y="96" text-anchor="middle" fill="#135054" font-family="JetBrains Mono, monospace" font-size="7.2" letter-spacing="1.8" opacity="0.62">POPAYÁN · CO</text>
+          </svg>
+
+          <div class="stage-caption">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <span>Vista interactiva — prueba explorar, rutas y sellos</span>
+          </div>
+
+          <div class="phone-frame" role="region" aria-label="Vista previa interactiva de la aplicación Turinauta">
+            <div class="phone-speaker" aria-hidden="true"></div>
+            <div class="phone-statusbar" aria-hidden="true">
+              <span class="status-time">10:24</span>
+              <span class="status-icons">
+                <svg viewBox="0 0 16 12" width="14" height="11" fill="currentColor"><rect x="0" y="7" width="2.5" height="5" rx="0.8"/><rect x="4" y="5" width="2.5" height="7" rx="0.8"/><rect x="8" y="2.5" width="2.5" height="9.5" rx="0.8"/><rect x="12" y="0" width="2.5" height="12" rx="0.8"/></svg>
+                <svg viewBox="0 0 20 11" width="18" height="10" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="0.8" y="0.8" width="15.5" height="9.4" rx="2.2"/><rect x="2.6" y="2.6" width="10.5" height="5.8" rx="1" fill="currentColor" stroke="none"/><path d="M18.2 3.5v4" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+
+            <div class="phone-screen" id="app-screen">
+              <!-- Renderizado dinámico en app.js -->
+            </div>
+
+            <nav class="phone-bottombar" aria-label="Navegación dentro de la vista previa de la app">
+              <button type="button" class="nav-tab is-active" data-tab="explore" aria-pressed="true">
+                <span class="nav-pill">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </span>
+                <span class="nav-label">Explorar</span>
+              </button>
+              <button type="button" class="nav-tab" data-tab="routes" aria-pressed="false">
+                <span class="nav-pill">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+                </span>
+                <span class="nav-label">Rutas</span>
+              </button>
+              <button type="button" class="nav-tab" data-tab="collection" aria-pressed="false">
+                <span class="nav-pill">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.21 13.89-1.21 7.11 5-2.5 5 2.5-1.21-7.11"/></svg>
+                </span>
+                <span class="nav-label">Colección</span>
+              </button>
+              <button type="button" class="nav-tab" data-tab="profile" aria-pressed="false">
+                <span class="nav-pill">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                </span>
+                <span class="nav-label">Perfil</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona: tira editorial sin relleno -->
+    <section class="section section-steps" id="como-funciona" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="overline">EL RECORRIDO</p>
+          <h2 id="steps-title" class="section-title">De la ficha a tu colección, en tres pasos.</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 class="step-title">Explora sin cuenta</h3>
+            <p class="step-desc">
+              Filtra por gastronomía, artesanías, cultura o emprendimientos. Consulta horarios, ubicación y rutas temáticas sin registrarte.
+            </p>
+          </li>
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 class="step-title">Valida tu visita en el lugar</h3>
+            <p class="step-desc">
+              Al llegar, inicia sesión con Google, toma una foto del sitio y confirma tu cercanía (<span class="mono-inline">&le; 200 m</span>). Un registro por parada, sin trucos.
+            </p>
+          </li>
+          <li class="step-item">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 class="step-title">Guarda el sello y tu historial</h3>
+            <p class="step-desc">
+              Cada visita desbloquea un sello digital único, suma avance en tus colecciones y conserva el registro fotográfico de tus recorridos.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Sellos y curaduría -->
+    <section class="section section-stamps" id="sellos" aria-labelledby="stamps-title">
+      <div class="container">
+        <div class="stamps-layout">
+          <div class="stamps-intro">
+            <p class="overline">PASAPORTE LOCAL</p>
+            <h2 id="stamps-title" class="section-title">Seis oficios, seis sellos ilustrados.</h2>
+            <p class="section-body">
+              Cada parada del piloto cuenta con su propio sello vectorial y una ficha editorial verificada.
+              Sin calificaciones con estrellas, sin ruido social y con reporte privado si algún horario cambia.
+            </p>
+            <dl class="principles-list">
+              <div class="principle-row">
+                <dt>Acceso abierto</dt>
+                <dd>Catálogo, rutas y colecciones visibles sin crear cuenta.</dd>
+              </div>
+              <div class="principle-row">
+                <dt>Cuidando lo local</dt>
+                <dd>Gastronomía, talleres artesanales, cultura y emprendimientos.</dd>
+              </div>
+              <div class="principle-row">
+                <dt>Sin ruido</dt>
+                <dd>Cero anuncios, pagos internos o muros de reseñas.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="stamps-board" id="stamps-board" aria-label="Muestra de sellos digitales de Turinauta">
+            <!-- Renderizado con ilustraciones SVG exactas desde app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Descarga APK vía GitHub Releases + Guía breve -->
+    <section class="section section-download" id="descargar" aria-labelledby="download-title">
+      <div class="container download-grid">
+        <div class="download-main">
+          <p class="overline overline-light">DESCARGA DIRECTA · ANDROID</p>
+          <h2 id="download-title" class="download-title">Instala Turinauta en tu teléfono.</h2>
+          <p class="download-lead">
+            Publicamos cada versión directamente en GitHub Releases para que descargues el archivo
+            <span class="mono-inline">.apk</span> sin intermediarios.
+          </p>
+
+          <div class="release-card" id="release-card">
+            <div class="release-card-top">
+              <div>
+                <span class="release-badge" id="release-version">Última versión en GitHub</span>
+                <p class="release-sub" id="release-details">Compatible con Android 7.0 (API 24) o superior</p>
+              </div>
+              <span class="release-format mono-inline" id="release-size">APK</span>
+            </div>
+
+            <div class="release-actions">
+              <a class="btn btn-ivory btn-lg" href="https://github.com/Julianlo3/turinautaWEB/releases/latest" data-apk-link id="main-download-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+                <span data-apk-cta-label>Descargar APK</span>
+              </a>
+              <a class="release-secondary-link" href="https://github.com/Julianlo3/turinautaWEB/releases" target="_blank" rel="noopener noreferrer">
+                Ver historial de versiones &rarr;
+              </a>
+            </div>
+
+            <div class="release-footnote">
+              <span>Paquete: <code class="mono-inline">com.unicauca.turinauta</code></span>
+              <span id="release-filename">Alojado en Julianlo3/turinautaWEB</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="install-guide" aria-labelledby="install-title">
+          <h3 id="install-title" class="install-title">Cómo instalar el archivo APK</h3>
+          <ol class="install-steps">
+            <li>
+              <span class="install-step-index">1</span>
+              <div>
+                <strong>Descarga el instalador</strong>
+                <p>Pulsa «Descargar APK» desde tu teléfono Android para bajar el paquete oficial.</p>
+              </div>
+            </li>
+            <li>
+              <span class="install-step-index">2</span>
+              <div>
+                <strong>Autoriza tu navegador</strong>
+                <p>Si Android lo solicita, activa «Instalar apps desconocidas» solo para el navegador que usaste.</p>
+              </div>
+            </li>
+            <li>
+              <span class="install-step-index">3</span>
+              <div>
+                <strong>Abre y recorre</strong>
+                <p>Explora el catálogo al instante. Solo necesitarás tu cuenta de Google cuando registres tu primera visita.</p>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark brand-mark-sm" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="50" fill="#135054" />
+          <path d="M 26 68 C 34 34, 56 68, 68 34" fill="none" stroke="#FAF7F2" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="26" cy="68" r="5.5" fill="#FAF7F2" />
+          <circle cx="70" cy="32" r="11" fill="#C48A2D" />
+        </svg>
+        <div>
+          <strong class="footer-name">Turinauta</strong>
+          <span class="footer-note">Descubrimiento local gamificado · Piloto Popayán</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/Julianlo3/turinautaWEB/releases" target="_blank" rel="noopener noreferrer">Releases APK</a>
+        <a href="https://github.com/Julianlo3/turinauta" target="_blank" rel="noopener noreferrer">App Android</a>
+        <a href="#top">Volver arriba &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

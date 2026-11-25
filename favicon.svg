@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Turinauta">
+  <circle cx="50" cy="50" r="50" fill="#135054" />
+  <path d="M 26 68 C 34 34, 56 68, 68 34" fill="none" stroke="#FAF7F2" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="26" cy="68" r="5.5" fill="#FAF7F2" />
+  <circle cx="70" cy="32" r="11" fill="#C48A2D" />
+</svg>
