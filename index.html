@@ -84,7 +84,7 @@
               <svg class="btn-icon btn-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <polygon points="7 5 19 12 7 19 7 5" />
               </svg>
-              <span>Ver video (15 s)</span>
+              <span>Ver video</span>
             </a>
           </div>
 
@@ -163,183 +163,131 @@
       </div>
     </section>
 
-    <!-- Video de presentación: puente narrativo entre el Hero y los 3 pasos -->
+    <!-- Video de presentación -->
     <section class="section section-video" id="video" aria-labelledby="video-title">
       <div class="container">
         <div class="video-head">
-          <div class="video-head-copy">
-            <p class="overline">EN 15 SEGUNDOS</p>
-            <h2 id="video-title" class="section-title">Oficios y sabores reales, sin reseñas falsas.</h2>
+          <div class="video-head-title">
+            <p class="overline">LA EXPERIENCIA</p>
+            <h2 id="video-title" class="section-title video-title">Turinauta <em>en la calle.</em></h2>
           </div>
-          <div class="video-head-aside">
-            <p class="video-lead">
-              Mira cómo se vive Turinauta en la calle: descubre fogones, talleres y cafés de origen en Popayán, valida tu visita con una foto y colecciona cada sello.
-            </p>
-            <div class="video-meta-pills">
-              <span class="video-pill">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span class="mono-inline">0:15</span>
-              </span>
-              <span class="video-pill">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                <span>Con narración</span>
-              </span>
-              <span class="video-pill video-pill-accent">Popayán · Piloto local</span>
-            </div>
+          <div class="video-head-mark" aria-hidden="true">
+            <span class="video-head-rule"></span>
+            <span class="eyebrow-dot"></span>
+            <span class="video-head-loc">POPAYÁN · COLOMBIA</span>
           </div>
         </div>
 
-        <div class="video-stage">
-          <svg class="video-route-bg" viewBox="0 0 1120 420" fill="none" aria-hidden="true">
-            <path d="M-20 356 C 140 240, 290 368, 490 218 C 680 76, 860 184, 1140 44" stroke="#DED6C7" stroke-width="1.5" stroke-dasharray="6 8" stroke-linecap="round"/>
-            <circle cx="490" cy="218" r="5" fill="#C48A2D" fill-opacity="0.45"/>
-          </svg>
+        <div class="video-stage" data-video-player>
+          <div class="video-frame" id="video-frame" tabindex="0" role="region" aria-label="Video de presentación de Turinauta">
+            <video
+              class="showcase-video"
+              id="turinauta-video"
+              src="./media/Traveler_using_Turinauta.mp4#t=0.001"
+              preload="metadata"
+              playsinline
+              controls
+              width="1280"
+              height="720"
+              aria-label="Video de presentación de Turinauta"
+            >
+              Tu navegador no admite reproducción de video HTML5. Puedes
+              <a href="./media/Traveler_using_Turinauta.mp4">descargar el video aquí</a>.
+            </video>
 
-          <div class="video-shell" data-video-player>
-            <div class="video-frame" id="video-frame" tabindex="0" role="region" aria-label="Reproductor de video de presentación de Turinauta">
-              <video
-                class="showcase-video"
-                id="turinauta-video"
-                src="./media/Traveler_using_Turinauta.mp4#t=0.001"
-                preload="metadata"
-                playsinline
-                controls
-                width="1280"
-                height="720"
-                aria-label="Video de presentación de Turinauta en Popayán (15 segundos)"
-              >
-                Tu navegador no admite reproducción de video HTML5. Puedes
-                <a href="./media/Traveler_using_Turinauta.mp4">descargar el video aquí</a>.
-              </video>
+            <!-- Portada limpia -->
+            <button
+              type="button"
+              class="video-cover"
+              id="video-cover"
+              aria-label="Reproducir video de presentación de Turinauta con sonido"
+              hidden
+            >
+              <span class="video-play-emblem" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <polygon points="8 5 20 12 8 19 8 5" />
+                </svg>
+              </span>
+              <span class="video-audio-hint" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <span>Con sonido</span>
+              </span>
+            </button>
 
-              <!-- Portada inicial (activa solo cuando JS toma control) -->
-              <button
-                type="button"
-                class="video-cover"
-                id="video-cover"
-                aria-label="Reproducir video de presentación de Turinauta con sonido (15 segundos)"
-                hidden
-              >
-                <span class="video-play-emblem" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
-                    <polygon points="7 4.5 20 12 7 19.5 7 4.5" />
-                  </svg>
-                </span>
-                <span class="video-cover-label">Reproducir presentación</span>
-                <span class="video-cover-sub">0:15 · Audio en español</span>
-              </button>
-
-              <!-- Tarjeta de cierre al terminar el video -->
-              <div class="video-endcard" id="video-endcard" hidden>
-                <div class="video-endcard-inner">
-                  <p class="video-endcard-kicker">RECORRE LO LOCAL</p>
-                  <h3 class="video-endcard-title">¿Listo para tu primera parada?</h3>
-                  <div class="video-endcard-actions">
-                    <a class="btn btn-ivory btn-sm" href="#descargar">
-                      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3v12" />
-                        <path d="m7 10 5 5 5-5" />
-                        <path d="M5 20h14" />
-                      </svg>
-                      <span>Descargar APK</span>
-                    </a>
-                    <button type="button" class="btn video-replay-btn btn-sm" id="video-replay-btn">
-                      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                        <path d="M3 3v5h5" />
-                      </svg>
-                      <span>Volver a ver</span>
-                    </button>
-                  </div>
-                  <a class="video-endcard-link" href="#vista-previa">
-                    O prueba la vista interactiva arriba &uarr;
+            <!-- Tarjeta de cierre al terminar el video -->
+            <div class="video-endcard" id="video-endcard" hidden>
+              <div class="video-endcard-inner">
+                <h3 class="video-endcard-title">Recorre lo local.</h3>
+                <div class="video-endcard-actions">
+                  <a class="btn btn-ivory btn-sm" href="#descargar">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 20h14" />
+                    </svg>
+                    <span>Descargar APK</span>
                   </a>
+                  <button type="button" class="btn video-replay-btn btn-sm" id="video-replay-btn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                      <path d="M3 3v5h5" />
+                    </svg>
+                    <span>Volver a ver</span>
+                  </button>
                 </div>
-              </div>
-
-              <!-- Barra de controles editorial -->
-              <div class="video-controls" id="video-controls" hidden>
-                <button type="button" class="vc-btn" id="vc-play" aria-label="Reproducir o pausar video">
-                  <svg class="vc-icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <polygon points="7 4.5 20 12 7 19.5 7 4.5" />
-                  </svg>
-                  <svg class="vc-icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <rect x="6" y="4.5" width="4" height="15" rx="1" />
-                    <rect x="14" y="4.5" width="4" height="15" rx="1" />
-                  </svg>
-                </button>
-
-                <div class="vc-progress-wrap">
-                  <input
-                    type="range"
-                    class="vc-scrubber"
-                    id="vc-scrubber"
-                    min="0"
-                    max="15"
-                    step="0.05"
-                    value="0"
-                    aria-label="Progreso del video"
-                  />
-                </div>
-
-                <span class="vc-time mono-inline" id="vc-time" aria-live="off">0:00 / 0:15</span>
-
-                <button type="button" class="vc-btn" id="vc-mute" aria-label="Silenciar o activar sonido" aria-pressed="false">
-                  <svg class="vc-icon-vol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  </svg>
-                  <svg class="vc-icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                    <line x1="23" y1="9" x2="17" y2="15" />
-                    <line x1="17" y1="9" x2="23" y2="15" />
-                  </svg>
-                </button>
-
-                <button type="button" class="vc-btn" id="vc-fullscreen" aria-label="Ver en pantalla completa">
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="15 3 21 3 21 9" />
-                    <polyline points="9 21 3 21 3 15" />
-                    <line x1="21" y1="3" x2="14" y2="10" />
-                    <line x1="3" y1="21" x2="10" y2="14" />
-                  </svg>
-                </button>
               </div>
             </div>
-          </div>
 
-          <!-- Capítulos sincronizados con los momentos del video -->
-          <div class="video-chapters" role="group" aria-label="Momentos del video">
-            <button type="button" class="chapter-card is-active" data-seek="0" data-end="5">
-              <span class="chapter-top">
-                <span class="chapter-time mono-inline">0:00</span>
-                <span class="chapter-tag">Descubrimiento</span>
-              </span>
-              <strong class="chapter-title">Oficios y sabores reales</strong>
-              <span class="chapter-desc">Fogón tradicional, telar manual y café de origen.</span>
-              <span class="chapter-bar" aria-hidden="true"><span class="chapter-bar-fill"></span></span>
-            </button>
+            <!-- Barra de controles minimalista -->
+            <div class="video-controls" id="video-controls" hidden>
+              <button type="button" class="vc-btn" id="vc-play" aria-label="Reproducir o pausar video">
+                <svg class="vc-icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <polygon points="7 4.5 20 12 7 19.5 7 4.5" />
+                </svg>
+                <svg class="vc-icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4.5" width="4" height="15" rx="1" />
+                  <rect x="14" y="4.5" width="4" height="15" rx="1" />
+                </svg>
+              </button>
 
-            <button type="button" class="chapter-card" data-seek="5" data-end="10">
-              <span class="chapter-top">
-                <span class="chapter-time mono-inline">0:05</span>
-                <span class="chapter-tag">Validación</span>
-              </span>
-              <strong class="chapter-title">Foto al llegar y sello</strong>
-              <span class="chapter-desc">Registra tu visita en el taller y desbloquea su sello.</span>
-              <span class="chapter-bar" aria-hidden="true"><span class="chapter-bar-fill"></span></span>
-            </button>
+              <div class="vc-progress-wrap">
+                <input
+                  type="range"
+                  class="vc-scrubber"
+                  id="vc-scrubber"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="0"
+                  aria-label="Progreso del video"
+                />
+              </div>
 
-            <button type="button" class="chapter-card" data-seek="10" data-end="15.1">
-              <span class="chapter-top">
-                <span class="chapter-time mono-inline">0:10</span>
-                <span class="chapter-tag">Colección</span>
-              </span>
-              <strong class="chapter-title">Tu pasaporte en Android</strong>
-              <span class="chapter-desc">Arma tu colección local y descarga la APK gratis.</span>
-              <span class="chapter-bar" aria-hidden="true"><span class="chapter-bar-fill"></span></span>
-            </button>
+              <button type="button" class="vc-btn" id="vc-mute" aria-label="Silenciar o activar sonido" aria-pressed="false">
+                <svg class="vc-icon-vol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <svg class="vc-icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              </button>
+
+              <button type="button" class="vc-btn" id="vc-fullscreen" aria-label="Ver en pantalla completa">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
