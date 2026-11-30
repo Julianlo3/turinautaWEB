@@ -755,9 +755,268 @@ async function resolveLatestApkRelease() {
   }
 }
 
+/* ==========================================================================
+   Reproductor Editorial de Video + Capítulos Sincronizados
+   ========================================================================== */
+
+function formatVideoTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  const total = Math.floor(seconds);
+  const mins = Math.floor(total / 60);
+  const secs = String(total % 60).padStart(2, '0');
+  return `${mins}:${secs}`;
+}
+
+function initShowcaseVideo() {
+  const video = document.getElementById('turinauta-video');
+  const frame = document.getElementById('video-frame');
+  const cover = document.getElementById('video-cover');
+  const controls = document.getElementById('video-controls');
+  const endcard = document.getElementById('video-endcard');
+  const playBtn = document.getElementById('vc-play');
+  const muteBtn = document.getElementById('vc-mute');
+  const fsBtn = document.getElementById('vc-fullscreen');
+  const scrubber = document.getElementById('vc-scrubber');
+  const timeEl = document.getElementById('vc-time');
+  const replayBtn = document.getElementById('video-replay-btn');
+  const chapters = Array.from(document.querySelectorAll('.chapter-card'));
+
+  if (!video || !frame || !cover || !controls) return;
+
+  // Mejora progresiva: desactivar controles nativos solo cuando JS está listo
+  video.controls = false;
+  cover.hidden = false;
+  controls.hidden = true;
+
+  let hasStarted = false;
+  let suppressAutoPauseUntil = 0;
+
+  const getDuration = () => (Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 15);
+
+  function updateProgressUI() {
+    const duration = getDuration();
+    const current = Math.min(video.currentTime || 0, duration);
+    const pct = duration > 0 ? (current / duration) * 100 : 0;
+
+    if (scrubber) {
+      scrubber.max = String(duration);
+      scrubber.value = String(current);
+      scrubber.style.setProperty('--progress', `${pct.toFixed(2)}%`);
+    }
+    if (timeEl) {
+      timeEl.textContent = `${formatVideoTime(current)} / ${formatVideoTime(duration)}`;
+    }
+
+    chapters.forEach((card) => {
+      const start = parseFloat(card.dataset.seek || '0');
+      const end = parseFloat(card.dataset.end || String(duration));
+      const fill = card.querySelector('.chapter-bar-fill');
+      const isActive = current >= start && current < end;
+      const activeState = isActive || (current >= duration - 0.1 && end >= duration);
+      card.classList.toggle('is-active', activeState);
+      card.setAttribute('aria-pressed', activeState ? 'true' : 'false');
+
+      if (fill) {
+        let chPct = 0;
+        if (current >= end) {
+          chPct = 100;
+        } else if (current > start) {
+          chPct = ((current - start) / Math.max(end - start, 0.1)) * 100;
+        }
+        fill.style.width = `${Math.max(0, Math.min(100, chPct)).toFixed(1)}%`;
+      }
+    });
+  }
+
+  function syncPlayState() {
+    const playing = !video.paused && !video.ended;
+    frame.classList.toggle('is-playing', playing);
+    frame.classList.toggle('is-muted', video.muted || video.volume === 0);
+
+    if (playBtn) {
+      playBtn.setAttribute('aria-label', playing ? 'Pausar video' : 'Reproducir video');
+    }
+    if (muteBtn) {
+      const muted = video.muted || video.volume === 0;
+      muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+      muteBtn.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar video');
+    }
+  }
+
+  async function startPlayback(seekSeconds = null) {
+    if (!hasStarted) {
+      hasStarted = true;
+      cover.hidden = true;
+      controls.hidden = false;
+      if (seekSeconds === null && video.currentTime < 0.2) {
+        video.currentTime = 0;
+      }
+    }
+    if (endcard) endcard.hidden = true;
+    if (typeof seekSeconds === 'number') {
+      video.currentTime = seekSeconds;
+    } else if (video.ended) {
+      video.currentTime = 0;
+    }
+
+    try {
+      await video.play();
+    } catch {
+      // Si el navegador bloquea reproducción con audio, reintentar silenciado sin romper UX
+      video.muted = true;
+      try {
+        await video.play();
+      } catch {
+        video.controls = true;
+      }
+    }
+    syncPlayState();
+    updateProgressUI();
+  }
+
+  function togglePlay() {
+    if (!hasStarted || video.paused || video.ended) {
+      startPlayback();
+    } else {
+      video.pause();
+    }
+  }
+
+  cover.addEventListener('click', () => startPlayback(0));
+  video.addEventListener('click', togglePlay);
+  if (playBtn) playBtn.addEventListener('click', togglePlay);
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => startPlayback(0));
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      syncPlayState();
+    });
+  }
+
+  if (scrubber) {
+    scrubber.addEventListener('input', () => {
+      const target = parseFloat(scrubber.value);
+      if (Number.isFinite(target)) {
+        if (!hasStarted) {
+          hasStarted = true;
+          cover.hidden = true;
+          controls.hidden = false;
+        }
+        if (endcard) endcard.hidden = true;
+        video.currentTime = target;
+        updateProgressUI();
+      }
+    });
+  }
+
+  if (fsBtn) {
+    fsBtn.addEventListener('click', () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (frame.requestFullscreen) {
+        frame.requestFullscreen().catch(() => {});
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+    });
+  }
+
+  chapters.forEach((card) => {
+    card.addEventListener('click', () => {
+      const target = parseFloat(card.dataset.seek || '0');
+      startPlayback(Number.isFinite(target) ? target : 0);
+    });
+  });
+
+  video.addEventListener('loadedmetadata', updateProgressUI);
+  video.addEventListener('timeupdate', updateProgressUI);
+  video.addEventListener('play', () => {
+    if (endcard) endcard.hidden = true;
+    syncPlayState();
+  });
+  video.addEventListener('pause', syncPlayState);
+  video.addEventListener('volumechange', syncPlayState);
+  video.addEventListener('ended', () => {
+    syncPlayState();
+    updateProgressUI();
+    if (endcard) endcard.hidden = false;
+  });
+
+  // Atajos de teclado cuando el reproductor tiene foco
+  frame.addEventListener('keydown', (event) => {
+    if (event.target === scrubber) return;
+    if (event.code === 'Space' || event.key === 'k' || event.key === 'K') {
+      event.preventDefault();
+      togglePlay();
+    } else if (event.key === 'm' || event.key === 'M') {
+      event.preventDefault();
+      video.muted = !video.muted;
+      syncPlayState();
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      video.currentTime = Math.min(getDuration(), (video.currentTime || 0) + 3);
+      updateProgressUI();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      video.currentTime = Math.max(0, (video.currentTime || 0) - 3);
+      updateProgressUI();
+    } else if (event.key === 'f' || event.key === 'F') {
+      event.preventDefault();
+      if (fsBtn) fsBtn.click();
+    }
+  });
+
+  // Pausar automáticamente si el usuario se desplaza fuera de la sección del video
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (
+            !entry.isIntersecting &&
+            !video.paused &&
+            !video.ended &&
+            performance.now() > suppressAutoPauseUntil
+          ) {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(frame);
+  }
+
+  // Enlaces con [data-play-video] (ej. CTA del Hero) desplazan y reproducen con audio
+  document.querySelectorAll('[data-play-video]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      suppressAutoPauseUntil = performance.now() + 1100;
+      const section = document.getElementById('video');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      startPlayback(0);
+    });
+  });
+
+  // Exponer disparador limpio para enlaces del Hero u otras secciones
+  window.TurinautaVideo = {
+    playFromStart: () => startPlayback(0),
+    pause: () => video.pause(),
+  };
+
+  syncPlayState();
+  updateProgressUI();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderStampsBoard();
   renderAppScreen();
   wireMockupEvents();
+  initShowcaseVideo();
   resolveLatestApkRelease();
 });
